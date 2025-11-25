@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tile Spin - Addictive Puzzle Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 Tile Spin</h1>
+            <p class="subtitle">Rotate rows & columns to match 3 and merge!</p>
+        </header>
+        
+        <div class="score-board">
+            <div class="score-item">
+                <div class="score-label">Score</div>
+                <div class="score-value" id="score">0</div>
+            </div>
+            <div class="score-item">
+                <div class="score-label">Best</div>
+                <div class="score-value" id="best">0</div>
+            </div>
+            <div class="score-item">
+                <div class="score-label">Moves</div>
+                <div class="score-value" id="moves">0</div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button id="newGame" class="btn btn-primary">New Game</button>
+            <button id="howToPlay" class="btn btn-secondary">How to Play</button>
+        </div>
+
+        <div class="game-container">
+            <!-- Column rotation buttons (top) -->
+            <div class="rotation-controls top">
+                <button class="rotate-btn" data-type="col" data-index="0">↻</button>
+                <button class="rotate-btn" data-type="col" data-index="1">↻</button>
+                <button class="rotate-btn" data-type="col" data-index="2">↻</button>
+                <button class="rotate-btn" data-type="col" data-index="3">↻</button>
+            </div>
+
+            <div class="game-middle">
+                <!-- Row rotation buttons (left) -->
+                <div class="rotation-controls left">
+                    <button class="rotate-btn" data-type="row" data-index="0">↻</button>
+                    <button class="rotate-btn" data-type="row" data-index="1">↻</button>
+                    <button class="rotate-btn" data-type="row" data-index="2">↻</button>
+                    <button class="rotate-btn" data-type="row" data-index="3">↻</button>
+                </div>
+
+                <!-- Game grid -->
+                <div class="grid" id="grid"></div>
+
+                <!-- Row rotation buttons (right) -->
+                <div class="rotation-controls right">
+                    <button class="rotate-btn" data-type="row" data-index="0">↻</button>
+                    <button class="rotate-btn" data-type="row" data-index="1">↻</button>
+                    <button class="rotate-btn" data-type="row" data-index="2">↻</button>
+                    <button class="rotate-btn" data-type="row" data-index="3">↻</button>
+                </div>
+            </div>
+
+            <!-- Column rotation buttons (bottom) -->
+            <div class="rotation-controls bottom">
+                <button class="rotate-btn" data-type="col" data-index="0">↻</button>
+                <button class="rotate-btn" data-type="col" data-index="1">↻</button>
+                <button class="rotate-btn" data-type="col" data-index="2">↻</button>
+                <button class="rotate-btn" data-type="col" data-index="3">↻</button>
+            </div>
+        </div>
+
+        <div id="gameOver" class="game-over hidden">
+            <div class="game-over-content">
+                <h2>Game Over!</h2>
+                <p>Final Score: <span id="finalScore">0</span></p>
+                <p>Moves: <span id="finalMoves">0</span></p>
+                <button id="playAgain" class="btn btn-primary">Play Again</button>
+            </div>
+        </div>
+
+        <div id="instructions" class="instructions hidden">
+            <div class="instructions-content">
+                <h2>How to Play</h2>
+                <ul>
+                    <li>🎯 Click the ↻ buttons to rotate rows (horizontally) or columns (vertically)</li>
+                    <li>🔢 Match 3 or more identical numbers in a row/column to merge them</li>
+                    <li>⬆️ Merged tiles combine into a higher number (2+2+2 = 3, 3+3+3 = 4, etc.)</li>
+                    <li>✨ New tiles spawn after each move</li>
+                    <li>🎮 Keep the board from filling up!</li>
+                    <li>🏆 Try to create the highest number possible!</li>
+                </ul>
+                <button id="closeInstructions" class="btn btn-primary">Got it!</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
